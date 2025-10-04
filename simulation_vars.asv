@@ -1,0 +1,19 @@
+clear;clc;
+
+% Define physical parameters for the simulation (change according to the mechanical design)
+Km = 1; % Servo motor gain
+servo_tau = 0.05; % Servo motor delay
+camera_delay = 0.5; % camera delay in seconds
+Mb = 0.0026; % Mass of the ball (Kg)
+g = 9.81; % Acceleration due to gravity (m/s²)
+Rb = 0.02; % Radius of the ball (m)
+Rm = 0.018; % Motor arm length (m)
+Jb = 0.000000624; % Inertia of the ball (Kg*m²)
+Lx = 0.075; % Distance from the center in the x-direction (m)
+Ly = 0.075; % Distance from the center in the y-direction (m)
+meters_to_pixels = 13493; % pixels/meters
+
+
+%%%
+Kx = (Mb*g*Rb*Rb*Rm)/((Mb*Rb*Rb+Jb)*Lx); % Balancing table coefficient in the x direction
+Ky = (Mb*g*Rb*Rb*Rm)/((Mb*Rb*Rb+Jb)*Ly); % Balancing table coefficient in the y direction
